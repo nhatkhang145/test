@@ -1,6 +1,6 @@
 # Quy Trình Làm Việc Nhóm - Dự án Fruitshop
 
-Tài liệu này là quy định chính thức về cách nhóm phối hợp phát triển dự án Fruitshop (Java Web MVC, Tomcat, SQL Server - QuanLyGiaoVu).
+Tài liệu này là quy định chính thức về cách nhóm phối hợp phát triển dự án Fruitshop (Java Web MVC, Tomcat, SQL Server ).
 
 ## 1. Thông tin nhóm
 
@@ -13,56 +13,67 @@ Tài liệu này là quy định chính thức về cách nhóm phối hợp ph�
 ### Chức năng từng nhánh
 
 - main:
-  - Chỉ chứa code release ổn định.
-  - Không dùng để phát triển tính năng.
+  - Chỉ chứa code release ổn định, sẵn sàng đưa lên production.
+  - Tuyệt đối không phát triển tính năng mới trên main.
+  
 - develop:
-  - Nhánh ghép code chung của cả nhóm.
-  - Chỉ nhận code đã qua review.
-- feature/<ten-chuc-nang> hoặc fix/<ten-loi>:
-  - Nhánh cá nhân để phát triển task cụ thể.
-  - Tạo mới từ develop.
+  - Nhánh tích hợp chung của cả nhóm.
+  - Nhận code từ nhánh cá nhân của 3 thành viên sau khi review.
+  - Phục vụ để kiểm thử tích hợp trước khi merge lên main.
+  
+- dev/khang, dev/thanh, dev/quan:
+  - Nhánh cá nhân của từng thành viên.
+  - Nơi để phát triển và test tính năng trước khi gửi PR vào develop.
+  - Có thể push code liên tục mà không cần lo xung đột với nhánh khác.
+
+### Quy trình phân nhánh 
+
+1. Mỗi thành viên code trên nhánh cá nhân (dev/tên).
+2. Khi xong task hoặc chuẩn bị merge, tạo Pull Request từ dev/tên vào develop.
+3. Leader review và merge vào develop.
+4. Định kỳ (ví dụ: hàng tuần hoặc khi có milestone) merge develop lên main để release.
 
 ### Quy tắc bắt buộc
 
-- Tuyệt đối không ai được push trực tiếp lên main.
-- Tuyệt đối không ai được push trực tiếp lên develop.
-- Mọi thay đổi bắt buộc thông qua Pull Request.
+- **Tuyệt đối không push trực tiếp lên main.**
+- **Tuyệt đối không push trực tiếp lên develop.**
+- Mọi thay đổi từ nhánh cá nhân lên develop bắt buộc thông qua Pull Request.
 - Chỉ Leader (Phạm Nhật Khang) được approve và merge vào develop.
+- Chỉ Leader được merge develop lên main (để release).
 
-## 3. Quy trình làm việc hằng ngày (Step-by-step)
+## 3. Quy trình làm việc hằng ngày 
 
 Mỗi thành viên thực hiện đúng thứ tự sau:
 
-1. Kéo code mới nhất từ develop.
-2. Tạo nhánh mới từ develop theo task được giao.
-3. Code trong nhánh cá nhân.
-4. Tự test trước khi commit:
+1. Mỗi sáng, kéo code mới nhất từ develop về máy (để cập nhật nhánh cá nhân).
+2. Code trên nhánh cá nhân của mình (dev/khang, dev/thanh hoặc dev/quan).
+3. Tự test trước khi commit:
    - Build thành công.
    - Chức năng liên quan hoạt động đúng.
    - Không còn debug code/log tạm.
-5. Commit theo chuẩn Conventional Commits.
-6. Push nhánh lên GitHub.
-7. Tạo Pull Request vào develop.
-8. Gắn Leader review.
-9. Chỉnh sửa theo comment review (nếu có).
-10. Merge chỉ khi đủ điều kiện review và conflict đã được xử lý.
+4. Commit theo chuẩn Conventional Commits.
+5. Push nhánh cá nhân lên GitHub.
+6. Khi task xong, tạo Pull Request từ dev/tên vào develop.
+7. Gắn Leader review.
+8. Chỉnh sửa theo comment review (nếu có).
+9. Leader merge vào develop khi đã reviewed và không còn conflict.
+10. Định kỳ (hàng tuần hoặc khi có milestone), Leader merge develop lên main để release.
 
-## 4. Quy ước đặt tên nhánh và commit
+## 4. Quy ước đặt tên nhánh
 
-### Đặt tên nhánh
+### Đặt tên nhánh cá nhân
 
-Mẫu dễ dùng:
+Nhánh cá nhân mỗi thành viên:
 
-- feat/shopping-cart
-- feat/user-profile
-- fix/login-error
-- fix/order-total
-- docs/workflow
+- dev/khang (Phạm Nhật Khang)
+- dev/thanh (Phan Tín Thành)
+- dev/quan (Nguyễn Trần Nhật Quân)
 
 Quy tắc:
 
-- Viết thường, ngắn gọn, dùng dấu gạch ngang.
-- Một nhánh chỉ xử lý một nhóm thay đổi liên quan.
+- Mỗi thành viên code trên nhánh cá nhân của mình.
+- Có thể tạo nhánh nhỏ từ nhánh cá nhân nếu muốn chia tách task (tùy chọn).
+  - Ví dụ: dev/khang/shopping-cart, dev/khang/payment - rồi merge vào dev/khang trước khi PR vào develop.
 
 ### Conventional Commits
 
@@ -74,45 +85,48 @@ Cấu trúc:
 
 Type sử dụng:
 
-- feat: thêm tính năng mới.
+- add: thêm tính năng mới.
 - fix: sửa lỗi.
-- docs: cập nhật tài liệu.
 - refactor: cải tổ code, không đổi hành vi.
 - test: thêm/sửa test.
-- chore: công việc cấu hình, bảo trì.
 - style: format code, không đổi logic.
 
 Ví dụ:
 
 ```text
-feat(auth): add google login callback
-fix(cart): correct quantity update logic
-docs(readme): update team workflow
+add(auth): them chuc nang dang nhap google vào login
+fix(cart): sua logic so luong san pham
 ```
 
 ## 5. Quy trình Pull Request, Review và Merge
 
 ### Yêu cầu khi tạo Pull Request
 
-Mỗi PR phải ghi rõ:
+Mỗi PR từ dev/tên vào develop phải ghi rõ:
 
-- Đã làm gì.
-- Ảnh hưởng đến module nào.
-- Cách test nhanh.
+- Đã làm gì, tính năng/bugfix nào.
 - Có thay đổi database hay không.
 
 ### Điều kiện merge vào develop
 
-- Không còn conflict.
-- Đã xử lý các comment quan trọng.
-- Đã được Leader (Phạm Nhật Khang) review và approve.
+- Không còn conflict với develop.
+- Đã xử lý các comment review quan trọng.
+- Đã được Leader (Phạm Nhật Khang) review và chấp thuận.
 
-## 6. Quy tắc đồng bộ database QuanLyGiaoVu (Bắt buộc)
+### Merge vào main (release)
+
+Leader merge develop vào main khi:
+
+- Develop đã kiểm thử ổn định.
+- Là các đợt release định kỳ hoặc cột mốc quan trọng.
+- Tạo tag/release notes để ghi lại phiên bản.
+
+## 6. Quy tắc đồng bộ database (Bắt buộc)
 
 Nếu thay đổi bảng/cột/ràng buộc dữ liệu, người thực hiện phải:
 
 1. Tạo hoặc cập nhật file SQL migration trong thư mục database/ của dự án.
-2. Đặt tên file có timestamp rõ ràng.
+2. Đặt tên file có thời gian rõ ràng.
    - Ví dụ: 2026-03-12-add-order-status-column.sql
 3. Mô tả rõ thay đổi DB trong Pull Request:
    - Bảng nào thay đổi.
@@ -123,31 +137,13 @@ Nếu thay đổi bảng/cột/ràng buộc dữ liệu, người thực hiện 
 5. Không merge code liên quan DB nếu chưa có file SQL đi kèm.
 6. Thành viên khác phải pull code và chạy SQL migration trước khi tiếp tục code.
 
-Nguyên tắc vàng:
 
-- Không sửa CSDL âm thầm trên máy cá nhân mà không có file SQL.
-- Không để tình trạng mỗi máy dùng một version schema khác nhau.
+## 8. Checklist trước khi tạo PR vào develop
 
-## 7. Quản lý task
-
-Nhóm sử dụng GitHub Projects hoặc Trello với trạng thái tối thiểu:
-
-- To Do
-- In Progress
-- In Review
-- Done
-
-Yêu cầu:
-
-- Mỗi task phải có người phụ trách và deadline.
-- Mỗi PR phải liên kết với task tương ứng.
-- Cuối ngày, cập nhật trạng thái để Leader theo dõi tiến độ.
-
-## 8. Checklist trước khi tạo PR
-
-- Đã pull develop mới nhất.
-- Đã tạo nhánh đúng quy ước.
-- Build thành công.
-- Commit đúng chuẩn.
-- Có file SQL nếu có thay đổi DB.
+- Đã pull develop mới nhất để cập nhật nhánh cá nhân.
+- Đã push hết code lên nhánh cá nhân (dev/tên).
+- Build thành công trên máy local.
+- Commit đúng chuẩn Conventional Commits.
+- Có file SQL nếu có thay đổi DB (trong folder database/).
 - PR mô tả đầy đủ và đã gắn Leader review.
+- Không còn debug code, log tạm hoặc file không liên quan.
